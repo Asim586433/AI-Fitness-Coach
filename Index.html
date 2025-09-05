@@ -20,18 +20,28 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f0f2f5;
             color: #333;
+            padding-top: 80px;
         }
         .navbar, .footer {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
         }
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
         .hero-section {
-            background: url('https://placehold.co/1600x900/4361ee/white?text=AI+Fitness+Coach') no-repeat center center/cover;
-            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center/cover;
+            height: 70vh;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-top: -80px;
+            padding-top: 80px;
         }
         .feature-icon {
             font-size: 2.5rem;
@@ -41,10 +51,12 @@
         .card {
             transition: transform 0.3s;
             height: 100%;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         }
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
         .btn-primary {
             background-color: var(--primary);
@@ -54,7 +66,6 @@
             background-color: var(--secondary);
             border-color: var(--secondary);
         }
-        /* Styles for the AI Trainer Section */
         .trainer-container {
             position: relative;
             border-radius: 15px;
@@ -64,6 +75,8 @@
         .trainer-image {
             width: 100%;
             display: block;
+            height: 400px;
+            object-fit: cover;
         }
         .speech-bubble {
             position: absolute;
@@ -97,6 +110,19 @@
             border-radius: 10px;
             margin-top: 15px;
         }
+        .page-section {
+            display: none;
+            padding: 80px 0;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .testimonial-card {
+            border-left: 4px solid var(--primary);
+        }
+        .progress-bar {
+            transition: width 2s ease-in-out;
+        }
     </style>
 </head>
 <body>
@@ -104,7 +130,7 @@
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="#" onclick="showSection('home')">
                 <i class="fas fa-dumbbell me-2"></i>AI Fitness Coach
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -112,114 +138,270 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#" onclick="showSection('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('features')">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('about')">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light ms-2" href="#" onclick="showSection('signup')">Sign Up</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container text-center">
-            <h1 class="display-3 fw-bold">Get Your Personal AI Fitness Coach</h1>
-            <p class="lead">Personalized workouts, nutrition advice, and real-time guidance. Your fitness journey starts with us.</p>
-            <a href="#signup" class="btn btn-light btn-lg mt-3">Start Today</a>
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-3 fw-bold">Get Your Personal AI Fitness Coach</h1>
+                <p class="lead">Personalized workouts, nutrition advice, and real-time guidance. Your fitness journey starts with us.</p>
+                <a href="#signup" class="btn btn-light btn-lg mt-3" onclick="showSection('signup')">Start Today</a>
+            </div>
         </div>
+
+        <!-- Features Preview -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Why Choose AI Fitness Coach?</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <i class="fas fa-brain feature-icon"></i>
+                            <h4>AI Powered</h4>
+                            <p>Advanced artificial intelligence that learns from your progress and adapts your training program.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <i class="fas fa-user-md feature-icon"></i>
+                            <h4>24/7 Support</h4>
+                            <p>Your personal trainer is always available, ready to guide you whenever you need it.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <i class="fas fa-chart-line feature-icon"></i>
+                            <h4>Real Results</h4>
+                            <p>Join thousands of users who have achieved their fitness goals with our AI coach.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section with AI Trainer -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-4">Meet Your AI Trainer: <span class="text-primary">Alex</span></h2>
+                <p class="text-center mb-5">Your personal guide to perfect form and maximum results.</p>
+                
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="trainer-container">
+                            <img src="https://images.pexels.com/photos/2294361/pexels-photo-2294361.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Trainer Alex" class="trainer-image">
+                            
+                            <div class="speech-bubble">
+                                <strong>Alex:</strong> "Keep your back straight! 5 more reps, you can do it! 💪"
+                            </div>
+                        </div>
+
+                        <div class="controls text-center mt-3">
+                            <button class="btn btn-primary me-2" onclick="startSession()"><i class="fas fa-play"></i> Start Session</button>
+                            <button class="btn btn-outline-secondary me-2" onclick="pauseSession()"><i class="fas fa-pause"></i> Pause</button>
+                            <button class="btn btn-outline-danger" onclick="stopSession()"><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h3>Real-Time Guidance & Feedback</h3>
+                        <p>Your AI trainer, Alex, uses advanced pose estimation to watch your form and provide instant feedback, just like a real personal trainer.</p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Voice Instructions:</strong> Guides you through each exercise.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Form Correction:</strong> Alerts you if your posture is wrong.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Motivational Cues:</strong> Keeps you motivated and on track.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Rep Counting:</strong> Counts your reps and sets automatically.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
     </section>
 
     <!-- Features Section -->
-    <section class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-5">Key Features</h2>
+    <section id="features" class="page-section">
+        <div class="container py-5">
+            <h2 class="text-center mb-5">Complete Features</h2>
             <div class="row g-4">
                 <!-- Feature 1 -->
-                <div class="col-md-3">
+                <div class="col-md-6 col-lg-3">
                     <div class="card text-center p-4">
                         <i class="fas fa-dumbbell feature-icon"></i>
                         <h4>Personalized Workouts</h4>
                         <p>Workout plans tailored to your fitness level, goals, and available equipment.</p>
+                        <button class="btn btn-outline-primary mt-3" onclick="alert('Workout customization demo loaded!')">Try Demo</button>
                     </div>
                 </div>
                 <!-- Feature 2 -->
-                <div class="col-md-3">
+                <div class="col-md-6 col-lg-3">
                     <div class="card text-center p-4">
                         <i class="fas fa-heart-pulse feature-icon"></i>
                         <h4>Progress Tracking</h4>
                         <p>Track your heart rate, calories burned, and progress towards your fitness goals.</p>
+                        <div class="progress mt-3" style="height: 20px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%">75%</div>
+                        </div>
                     </div>
                 </div>
                 <!-- Feature 3 -->
-                <div class="col-md-3">
+                <div class="col-md-6 col-lg-3">
                     <div class="card text-center p-4">
                         <i class="fas fa-chart-line feature-icon"></i>
                         <h4>Adaptive Intensity</h4>
                         <p>The AI automatically adjusts your workout intensity as you progress.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Current Level: Intermediate</span>
+                        </div>
                     </div>
                 </div>
                 <!-- Feature 4 -->
-                <div class="col-md-3">
+                <div class="col-md-6 col-lg-3">
                     <div class="card text-center p-4">
                         <i class="fas fa-apple-alt feature-icon"></i>
                         <h4>Nutrition Advice</h4>
                         <p>Get personalized nutrition tips and daily calorie goals based on your objective.</p>
+                        <button class="btn btn-outline-primary mt-3" onclick="showNutritionTip()">Get Tip</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <div class="card p-4 mb-4">
+                        <h4><i class="fas fa-video me-2"></i> Live Form Analysis</h4>
+                        <p>Our AI uses your camera to analyze your exercise form in real-time and provides instant feedback.</p>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="formCheck" checked>
+                            <label class="form-check-label" for="formCheck">Enable Form Analysis</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-4 mb-4">
+                        <h4><i class="fas fa-calendar me-2"></i> Smart Scheduling</h4>
+                        <p>The AI creates optimal workout schedules based on your availability and recovery needs.</p>
+                        <button class="btn btn-sm btn-outline-primary" onclick="generateSchedule()">Generate Schedule</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Demo Section with AI Trainer -->
-    <section class="py-5 bg-light">
-        <div class="container">
-            <h2 class="text-center mb-4">Meet Your AI Trainer: <span class="text-primary">Alex</span></h2>
-            <p class="text-center mb-5">Your personal guide to perfect form and maximum results.</p>
+    <!-- About Section -->
+    <section id="about" class="page-section">
+        <div class="container py-5">
+            <h2 class="text-center mb-5">About AI Fitness Coach</h2>
             
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="trainer-container">
-                        <!-- Using a placeholder service for a realistic person -->
-                        <img src="https://images.pexels.com/photos/2294361/pexels-photo-2294361.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Trainer Alex" class="trainer-image">
-                        
-                        <div class="speech-bubble">
-                            <strong>Alex:</strong> "Keep your back straight! 5 more reps, you can do it! 💪"
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h3>Our Story</h3>
+                    <p>AI Fitness Coach was founded in 2023 with a simple mission: to make personal training accessible to everyone. We combine cutting-edge artificial intelligence with expert fitness knowledge to create the perfect workout companion.</p>
+                    <p>Our team of fitness experts, data scientists, and software engineers work together to create an experience that feels like having a personal trainer in your pocket.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.pexels.com/photos/416809/pexels-photo-416809.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid rounded" alt="Our Team">
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-bullseye feature-icon"></i>
+                            <h5>Our Mission</h5>
+                            <p>To democratize access to personalized fitness coaching through AI technology.</p>
                         </div>
                     </div>
-
-                    <div class="controls text-center mt-3">
-                        <button class="btn btn-primary me-2"><i class="fas fa-play"></i> Start Session</button>
-                        <button class="btn btn-outline-secondary me-2"><i class="fas fa-pause"></i> Pause</button>
-                        <button class="btn btn-outline-danger"><i class="fas fa-stop"></i> Stop</button>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-eye feature-icon"></i>
+                            <h5>Our Vision</h5>
+                            <p>To become the world's most effective and accessible personal training platform.</p>
+                        </div>
                     </div>
                 </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-handshake feature-icon"></i>
+                            <h5>Our Values</h5>
+                            <p>Innovation, accessibility, results-driven approach, and user privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                <div class="col-md-6">
-                    <h3>Real-Time Guidance & Feedback</h3>
-                    <p>Your AI trainer, Alex, uses advanced pose estimation to watch your form and provide instant feedback, just like a real personal trainer.</p>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Voice Instructions:</strong> Guides you through each exercise.</li>
-                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Form Correction:</strong> Alerts you if your posture is wrong.</li>
-                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Motivational Cues:</strong> Keeps you motivated and on track.</li>
-                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Rep Counting:</strong> Counts your reps and sets automatically.</li>
-                    </ul>
+            <h3 class="text-center mb-4">What Our Users Say</h3>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Lost 25lbs in 3 months</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The AI trainer corrected my form and kept me motivated. Better than any human trainer I've had!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Mike Chen</h6>
+                                <small class="text-muted">Gained 15lbs muscle</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The personalized nutrition advice combined with smart workouts gave me incredible results."</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=600" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Emily Rodriguez</h6>
+                                <small class="text-muted">Ran first marathon</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The adaptive training program prepared me perfectly for my marathon. I couldn't have done it without Alex!"</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Signup Section -->
-    <section id="signup" class="py-5">
-        <div class="container">
+    <section id="signup" class="page-section">
+        <div class="container py-5">
             <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <div class="card p-4">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card p-4 shadow">
                         <h3 class="text-center mb-4">Create Your Account</h3>
-                        <form>
-                            <div class="mb-3">
-                                <label class="form-label">Name</label>
-                                <input type="text" class="form-control" required>
+                        <form id="signupForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Email</label>
@@ -231,14 +413,29 @@
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Fitness Goal</label>
-                                <select class="form-select">
+                                <select class="form-select" required>
+                                    <option value="">Select your goal</option>
                                     <option>Weight Loss</option>
                                     <option>Muscle Gain</option>
-                                    <option>Strength</option>
-                                    <option>General Health Improvement</option>
+                                    <option>Strength Training</option>
+                                    <option>Endurance</option>
+                                    <option>General Fitness</option>
                                 </select>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                            <div class="mb-3">
+                                <label class="form-label">Experience Level</label>
+                                <select class="form-select" required>
+                                    <option value="">Select your level</option>
+                                    <option>Beginner</option>
+                                    <option>Intermediate</option>
+                                    <option>Advanced</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">I agree to the Terms & Conditions</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Create Account</button>
                         </form>
                     </div>
                 </div>
@@ -246,9 +443,65 @@
         </div>
     </section>
 
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberCheck">
+                            <label class="form-check-label" for="rememberCheck">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-muted">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer text-white text-center py-4">
         <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>AI Fitness Coach</h5>
+                    <p>Your personal AI trainer for better health and fitness.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" class="text-white" onclick="showSection('features')">Features</a></li>
+                        <li><a href="#" class="text-white" onclick="showSection('about')">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Connect With Us</h5>
+                    <div class="d-flex justify-content-center">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
             <p>© 2023 AI Fitness Coach. All Rights Reserved.</p>
             <p>Read our <a href="#" class="text-white">Privacy Policy</a> and <a href="#" class="text-white">Terms & Conditions</a>.</p>
         </div>
@@ -256,5 +509,85 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Trainer functions
+        function startSession() {
+            alert('Training session started! AI trainer is now active.');
+            document.querySelector('.speech-bubble').innerHTML = '<strong>Alex:</strong> "Great! Let\'s begin with warm-up exercises. Follow my instructions!"';
+        }
+
+        function pauseSession() {
+            alert('Session paused.');
+            document.querySelector('.speech-bubble').innerHTML = '<strong>Alex:</strong> "Take a break! Click play when you\'re ready to continue."';
+        }
+
+        function stopSession() {
+            alert('Session stopped.');
+            document.querySelector('.speech-bubble').innerHTML = '<strong>Alex:</strong> "Great workout today! Remember to hydrate and rest well."';
+        }
+
+        // Feature functions
+        function showNutritionTip() {
+            const tips = [
+                "Drink at least 8 glasses of water daily for optimal hydration.",
+                "Include protein in every meal to support muscle recovery.",
+                "Complex carbs like oats and sweet potatoes provide sustained energy.",
+                "Healthy fats from avocados and nuts support hormone production.",
+                "Eat within 30 minutes after workout for best recovery."
+            ];
+            alert('Nutrition Tip: ' + tips[Math.floor(Math.random() * tips.length)]);
+        }
+
+        function generateSchedule() {
+            alert('Your personalized workout schedule has been generated! Check your calendar.');
+        }
+
+        // Form submissions
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Account created successfully! Welcome to AI Fitness Coach.');
+            showSection('home');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! Welcome back.');
+            $('#loginModal').modal('hide');
+        });
+
+        // Animate progress bars when features section is shown
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.progress-bar').forEach(bar => {
+                        bar.style.width = bar.textContent;
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.getElementById('features'));
+    </script>
 </body>
 </html>
