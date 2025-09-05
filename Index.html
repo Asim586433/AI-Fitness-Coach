@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fitness Coach</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .navbar, .footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        .hero-section {
+            background: url('https://placehold.co/1600x900/4361ee/white?text=AI+Fitness+Coach') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .card {
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        /* Styles for the AI Trainer Section */
+        .trainer-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .trainer-image {
+            width: 100%;
+            display: block;
+        }
+        .speech-bubble {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 70%;
+            animation: pulse 2s infinite;
+        }
+        .speech-bubble:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -15px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent white;
+            transform: translateY(-50%);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .controls {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dumbbell me-2"></i>AI Fitness Coach
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold">Get Your Personal AI Fitness Coach</h1>
+            <p class="lead">Personalized workouts, nutrition advice, and real-time guidance. Your fitness journey starts with us.</p>
+            <a href="#signup" class="btn btn-light btn-lg mt-3">Start Today</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Key Features</h2>
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-3">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-dumbbell feature-icon"></i>
+                        <h4>Personalized Workouts</h4>
+                        <p>Workout plans tailored to your fitness level, goals, and available equipment.</p>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="col-md-3">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-heart-pulse feature-icon"></i>
+                        <h4>Progress Tracking</h4>
+                        <p>Track your heart rate, calories burned, and progress towards your fitness goals.</p>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="col-md-3">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h4>Adaptive Intensity</h4>
+                        <p>The AI automatically adjusts your workout intensity as you progress.</p>
+                    </div>
+                </div>
+                <!-- Feature 4 -->
+                <div class="col-md-3">
+                    <div class="card text-center p-4">
+                        <i class="fas fa-apple-alt feature-icon"></i>
+                        <h4>Nutrition Advice</h4>
+                        <p>Get personalized nutrition tips and daily calorie goals based on your objective.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section with AI Trainer -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Meet Your AI Trainer: <span class="text-primary">Alex</span></h2>
+            <p class="text-center mb-5">Your personal guide to perfect form and maximum results.</p>
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="trainer-container">
+                        <!-- Using a placeholder service for a realistic person -->
+                        <img src="https://images.pexels.com/photos/2294361/pexels-photo-2294361.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Trainer Alex" class="trainer-image">
+                        
+                        <div class="speech-bubble">
+                            <strong>Alex:</strong> "Keep your back straight! 5 more reps, you can do it! 💪"
+                        </div>
+                    </div>
+
+                    <div class="controls text-center mt-3">
+                        <button class="btn btn-primary me-2"><i class="fas fa-play"></i> Start Session</button>
+                        <button class="btn btn-outline-secondary me-2"><i class="fas fa-pause"></i> Pause</button>
+                        <button class="btn btn-outline-danger"><i class="fas fa-stop"></i> Stop</button>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h3>Real-Time Guidance & Feedback</h3>
+                    <p>Your AI trainer, Alex, uses advanced pose estimation to watch your form and provide instant feedback, just like a real personal trainer.</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Voice Instructions:</strong> Guides you through each exercise.</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Form Correction:</strong> Alerts you if your posture is wrong.</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Motivational Cues:</strong> Keeps you motivated and on track.</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> <strong>Rep Counting:</strong> Counts your reps and sets automatically.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section id="signup" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <h3 class="text-center mb-4">Create Your Account</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Fitness Goal</label>
+                                <select class="form-select">
+                                    <option>Weight Loss</option>
+                                    <option>Muscle Gain</option>
+                                    <option>Strength</option>
+                                    <option>General Health Improvement</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer text-white text-center py-4">
+        <div class="container">
+            <p>© 2023 AI Fitness Coach. All Rights Reserved.</p>
+            <p>Read our <a href="#" class="text-white">Privacy Policy</a> and <a href="#" class="text-white">Terms & Conditions</a>.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
